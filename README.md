@@ -1,7 +1,7 @@
 <div align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" /><img src="./assets/hero-light.svg" alt="Ashish Gupta, Software Developer" width="100%" /></picture>
   <br /><br />
-  <a href="https://my-showcase-portfolio.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg" /><img src="./assets/btn-portfolio-light.svg" alt="Portfolio" height="44" /></picture></a>
+  <a href="https://portfolio-by-ashish-gupta.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-portfolio-dark.svg" /><img src="./assets/btn-portfolio-light.svg" alt="Portfolio" height="44" /></picture></a>
   <a href="https://linkedin.com/in/gupta-ashish-agm22"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-linkedin-dark.svg" /><img src="./assets/btn-linkedin-light.svg" alt="LinkedIn" height="44" /></picture></a>
   <a href="mailto:gupta.ashish.connect@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-email-dark.svg" /><img src="./assets/btn-email-light.svg" alt="Email me" height="44" /></picture></a>
 </div>
