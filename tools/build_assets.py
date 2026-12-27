@@ -196,6 +196,58 @@ def skills(mode, t):
             x += w + 12
     save(f"skills-{mode}", 1200, 350, "; ".join(f"{g}: {', '.join(i)}" for g, i in SKILLS), t, frame(1200, 350, t, body))
 
+def about(mode, t):
+    body = ""
+    para = ["I'm a software developer who turns ideas into web applications,",
+            "working across the front end, back end and database.",
+            "I care about clean code and interfaces that are easy to use."]
+    body += '<rect x="44" y="44" width="6" height="112" rx="3" fill="url(#g)"/>'
+    body += "".join(text(74, 70 + i * 40, s, "B", 25, t["ink"]) for i, s in enumerate(para))
+    css = "@keyframes glow{50%{stroke-opacity:.35}}.tile{animation:glow 4s ease-in-out infinite}"
+    stats = [("1 year", "Software Developer"), ("2", "Internships"), ("8.22", "MCA CGPA"), ("Open", "to opportunities")]
+    for i, (big, small) in enumerate(stats):
+        x = 44 + i * 282
+        body += (f'<rect class="tile" style="animation-delay:{i}s" x="{x}" y="190" width="266" height="116" rx="16" fill="{t["panel"]}" stroke="url(#g)" stroke-width="2"/>'
+                 + text(x + 133, 245, big, "H", 42, "url(#g)", 'text-anchor="middle"')
+                 + text(x + 133, 282, small, "B", 20, t["mute"], 'text-anchor="middle"'))
+    save(f"about-{mode}", 1200, 350, " ".join(para), t, frame(1200, 350, t, body), css)
+
+JOBS = [  # role, company, dates, two lines, tags
+    ("Software Developer", "Crayon Infotech Pvt. Ltd.", "Nov 2025 – Nov 2026",
+     ["Developed and maintained web application features.", "Built and maintained WordPress sites with PHP and Laravel."],
+     ["React", "Laravel", "PHP", "WordPress"]),
+    ("Web Development Intern", "I-Digitech Skills and Solutions Pvt. Ltd.", "Feb 2025 – Aug 2025",
+     ["Led a 3-person team on an Attendance Management System,", "working on both the front end and the back end."],
+     ["JavaScript", "Java Servlets", "MySQL"]),
+    ("Web Development Intern", "Mars Enterprises Pvt. Ltd.", "Aug 2024 – Feb 2025",
+     ["Built a responsive 9-page website from scratch", "with a mobile-first design."],
+     ["Node.js", "Express", "MongoDB"]),
+]
+
+def experience(mode, t):
+    H = len(JOBS) * 220 + 20
+    body = f'<rect x="58" y="50" width="4" height="{H-220}" rx="2" fill="{t["line"]}"/>'
+    body += f'<circle class="run" cx="60" cy="52" r="5" fill="{t["b"]}"/>'
+    css = (f"@keyframes run{{0%{{transform:translateY(0);opacity:1}}90%{{opacity:1}}100%{{transform:translateY({H-224}px);opacity:0}}}}.run{{animation:run 5s linear infinite}}"
+           "@keyframes ping{0%{r:12px;opacity:.8}100%{r:26px;opacity:0}}.ping{animation:ping 2.5s ease-out infinite}")
+    for i, (role, company, dates, lines, tags) in enumerate(JOBS):
+        y = 20 + i * 220
+        body += (f'<circle class="ping" style="animation-delay:{i*.8}s" cx="60" cy="{y+36}" r="12" fill="none" stroke="{t["a"]}" stroke-width="2"/>'
+                 f'<circle cx="60" cy="{y+36}" r="12" fill="{t["bg"]}" stroke="url(#g)" stroke-width="5"/>'
+                 f'<rect x="104" y="{y}" width="1060" height="200" rx="16" fill="{t["panel"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
+        body += text(132, y + 44, role, "H", 29, t["ink"]) + text(132, y + 78, company, "M", 21, t["b"])
+        w = width(dates, "M", 19) + 36
+        body += (f'<rect x="{1138-w:.0f}" y="{y+20}" width="{w:.0f}" height="38" rx="19" fill="{t["bg"]}" stroke="{t["a"]}"/>'
+                 + text(round(1138 - w + 18), y + 45, dates, "M", 19, t["ink"]))
+        body += "".join(text(132, y + 112 + k * 28, s, "B", 20, t["mute"]) for k, s in enumerate(lines))
+        x = 132
+        for tag in tags:
+            w = width(tag, "M", 17) + 28
+            body += f'<rect x="{x:.0f}" y="{y+158}" width="{w:.0f}" height="30" rx="15" fill="{t["bg"]}" stroke="{t["line"]}"/>' + text(round(x + 14), y + 179, tag, "M", 17, t["a"])
+            x += w + 10
+    label = "; ".join(f"{r} at {c}, {d}" for r, c, d, _, _ in JOBS)
+    save(f"experience-{mode}", 1200, H, label, t, frame(1200, H, t, body), css)
+
 def buttons(mode, t):
     for slug, label in (("portfolio", "Portfolio"), ("linkedin", "LinkedIn"), ("email", "Email me")):
         body = f'<rect x="2" y="2" width="176" height="52" rx="26" fill="{t["bg"]}" stroke="url(#g)" stroke-width="3"/>'
@@ -204,5 +256,5 @@ def buttons(mode, t):
 
 OUT.mkdir(exist_ok=True)
 for mode, theme in THEMES.items():
-    for build in (hero, cards, skills, buttons):
+    for build in (hero, about, experience, cards, skills, buttons):
         build(mode, theme)

@@ -8,15 +8,15 @@
 
 ## About me
 
-I'm a software developer who builds web applications with React, ASP.NET MVC, PHP/Laravel and modern JavaScript. I hold an MCA from Viva Institute of Technology (CGPA 8.22).
+<div align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg" /><img src="./assets/about-light.svg" alt="I'm a software developer who builds web applications. 1 year as a Software Developer, 2 internships, MCA CGPA 8.22, open to opportunities." width="100%" /></picture>
+</div>
 
 ## Experience
 
-| Role | Company | When |
-| --- | --- | --- |
-| Software Developer | Crayon Infotech Pvt. Ltd. | Nov 2025 – Nov 2026 |
-| Web Development Intern | I-Digitech Skills and Solutions Pvt. Ltd. | Feb 2025 – Aug 2025 |
-| Web Development Intern | Mars Enterprises Pvt. Ltd. | Aug 2024 – Feb 2025 |
+<div align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/experience-dark.svg" /><img src="./assets/experience-light.svg" alt="Software Developer at Crayon Infotech, Nov 2025 to Nov 2026. Web Development Intern at I-Digitech, Feb to Aug 2025. Web Development Intern at Mars Enterprises, Aug 2024 to Feb 2025." width="100%" /></picture>
+</div>
 
 ## Featured projects
 
