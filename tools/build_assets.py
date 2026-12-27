@@ -16,6 +16,18 @@ THEMES = {
                   a="#4f46e5", b="#0e7490", c="#b45309"),
 }
 
+HERO_LINES = ["Turning ideas into working web apps", "From database to browser", "Clean code, simple interfaces"]
+
+CODE = [(0, [("const", "a"), ("ashish", "ink"), ("= {", "mute")]), (1, [("role:", "mute"), ('"Software Developer",', "b")]),
+        (1, [("degree:", "mute"), ('"MCA",', "b")]), (1, [("loves:", "mute"), ('"solving problems",', "b")]),
+        (1, [("openToWork:", "mute"), ("true", "c")]), (0, [("};", "mute")])]
+
+ABOUT = ["I'm a software developer who turns ideas into web applications,",
+        "working across the front end, back end and database.",
+        "I care about clean code and interfaces that are easy to use."]
+
+STATS = [("1 year", "Software Developer"), ("2", "Internships"), ("8.22", "MCA CGPA"), ("Open", "to opportunities")]
+
 def text(x, y, s, font, size, fill, extra=""):
     return f'<text x="{x:g}" y="{y:g}" font-family="{font}" font-size="{size}" fill="{fill}" {extra}>{escape(s)}</text>'
 
@@ -53,7 +65,7 @@ def frame(w, h, t, inner, r=20):
 
 def hero(mode, t):
     rnd = random.Random(8)
-    pts = [(rnd.randint(20, 1180), rnd.randint(20, 400)) for _ in range(46)]
+    pts = [(x, y) for x, y in ((rnd.randint(20, 1180), rnd.randint(20, 400)) for _ in range(70)) if x > 640 or y < 40 or y > 385]
     net = "".join(f'<path d="M{x} {y}L{u} {v}" stroke="{t["a"]}" opacity=".18"/>'
                   for i, (x, y) in enumerate(pts) for u, v in pts[i+1:] if (x-u)**2 + (y-v)**2 < 130**2)
     net += "".join(f'<circle cx="{x}" cy="{y}" r="2.5" fill="{t["b"]}" opacity=".6"/>' for x, y in pts)
@@ -65,19 +77,15 @@ def hero(mode, t):
              f'<circle class="dot" cx="86" cy="65" r="6" fill="#22c55e"/>' + text(102, 71, badge, "M", 18, t["mute"]))
     css += "@keyframes pulse{50%{opacity:.3}}.dot{animation:pulse 1.6s infinite}"
     body += text(64, 142, "Hi, I'm", "M", 34, t["ink"]) + text(60, 228, "Ashish Gupta", "H", 86, "url(#g)")
-    lines = ["Turning ideas into working web apps", "From database to browser", "Clean code, simple interfaces"]
     css += ("@keyframes say{0%{opacity:0;transform:translateY(10px)}5%,29%{opacity:1;transform:translateY(0)}33.3%,100%{opacity:0;transform:translateY(-10px)}}"
             ".say{opacity:0;animation:say 12s infinite both}@media (prefers-reduced-motion:reduce){.say0{opacity:1}}")
-    for i, s in enumerate(lines):
+    for i, s in enumerate(HERO_LINES):
         body += f'<g class="say say{i}" style="animation-delay:{4*i}s">{text(64, 290, s, "H", 30, t["b"])}</g>'
     body += text(64, 352, "Software Developer  •  MCA  •  Full-stack web development", "B", 21, t["mute"])
     body += (f'<g class="bob"><rect x="720" y="76" width="420" height="270" rx="16" fill="{t["panel"]}" stroke="url(#g)" stroke-width="2"/>'
              + "".join(f'<circle cx="{746+k*20}" cy="102" r="6" fill="{col}"/>' for k, col in enumerate(("#ef4444", "#f59e0b", "#22c55e")))
              + f'<path d="M720 124H1140" stroke="{t["line"]}" stroke-width="2"/>')
-    code = [(0, [("const", "a"), ("ashish", "ink"), ("= {", "mute")]), (1, [("role:", "mute"), ('"Software Developer",', "b")]),
-            (1, [("degree:", "mute"), ('"MCA",', "b")]), (1, [("loves:", "mute"), ('"solving problems",', "b")]),
-            (1, [("openToWork:", "mute"), ("true", "c")]), (0, [("};", "mute")])]
-    for r, (indent, parts) in enumerate(code):
+    for r, (indent, parts) in enumerate(CODE):
         x = 748 + indent * 24
         for s, col in parts:
             body += text(round(x, 1), 162 + r * 32, s, "M", 21, t[col])
@@ -198,19 +206,15 @@ def skills(mode, t):
 
 def about(mode, t):
     body = ""
-    para = ["I'm a software developer who turns ideas into web applications,",
-            "working across the front end, back end and database.",
-            "I care about clean code and interfaces that are easy to use."]
     body += '<rect x="44" y="44" width="6" height="112" rx="3" fill="url(#g)"/>'
-    body += "".join(text(74, 70 + i * 40, s, "B", 25, t["ink"]) for i, s in enumerate(para))
+    body += "".join(text(74, 70 + i * 40, s, "B", 25, t["ink"]) for i, s in enumerate(ABOUT))
     css = "@keyframes glow{50%{stroke-opacity:.35}}.tile{animation:glow 4s ease-in-out infinite}"
-    stats = [("1 year", "Software Developer"), ("2", "Internships"), ("8.22", "MCA CGPA"), ("Open", "to opportunities")]
-    for i, (big, small) in enumerate(stats):
+    for i, (big, small) in enumerate(STATS):
         x = 44 + i * 282
         body += (f'<rect class="tile" style="animation-delay:{i}s" x="{x}" y="190" width="266" height="116" rx="16" fill="{t["panel"]}" stroke="url(#g)" stroke-width="2"/>'
                  + text(x + 133, 245, big, "H", 42, "url(#g)", 'text-anchor="middle"')
                  + text(x + 133, 282, small, "B", 20, t["mute"], 'text-anchor="middle"'))
-    save(f"about-{mode}", 1200, 350, " ".join(para), t, frame(1200, 350, t, body), css)
+    save(f"about-{mode}", 1200, 350, " ".join(ABOUT), t, frame(1200, 350, t, body), css)
 
 JOBS = [  # role, company, dates, two lines, tags
     ("Software Developer", "Crayon Infotech Pvt. Ltd.", "Nov 2025 – Nov 2026",
@@ -230,7 +234,7 @@ def experience(mode, t):
     body += f'<circle class="run" cx="60" cy="52" r="5" fill="{t["b"]}"/>'
     css = (f"@keyframes run{{0%{{transform:translateY(0);opacity:1}}90%{{opacity:1}}100%{{transform:translateY({H-224}px);opacity:0}}}}.run{{animation:run 5s linear infinite}}"
            "@keyframes ping{0%{r:12px;opacity:.8}100%{r:26px;opacity:0}}.ping{animation:ping 2.5s ease-out infinite}")
-    for i, (role, company, dates, lines, tags) in enumerate(JOBS):
+    for i, (role, company, dates, HERO_LINES, tags) in enumerate(JOBS):
         y = 20 + i * 220
         body += (f'<circle class="ping" style="animation-delay:{i*.8}s" cx="60" cy="{y+36}" r="12" fill="none" stroke="{t["a"]}" stroke-width="2"/>'
                  f'<circle cx="60" cy="{y+36}" r="12" fill="{t["bg"]}" stroke="url(#g)" stroke-width="5"/>'
@@ -239,7 +243,7 @@ def experience(mode, t):
         w = width(dates, "M", 19) + 36
         body += (f'<rect x="{1138-w:.0f}" y="{y+20}" width="{w:.0f}" height="38" rx="19" fill="{t["bg"]}" stroke="{t["a"]}"/>'
                  + text(round(1138 - w + 18), y + 45, dates, "M", 19, t["ink"]))
-        body += "".join(text(132, y + 112 + k * 28, s, "B", 20, t["mute"]) for k, s in enumerate(lines))
+        body += "".join(text(132, y + 112 + k * 28, s, "B", 20, t["mute"]) for k, s in enumerate(HERO_LINES))
         x = 132
         for tag in tags:
             w = width(tag, "M", 17) + 28
@@ -248,13 +252,103 @@ def experience(mode, t):
     label = "; ".join(f"{r} at {c}, {d}" for r, c, d, _, _ in JOBS)
     save(f"experience-{mode}", 1200, H, label, t, frame(1200, H, t, body), css)
 
+def wrap(s, font, size, maxw):
+    out = [""]
+    for word in s.split():
+        trial = (out[-1] + " " + word).strip()
+        if out[-1] and width(trial, font, size) > maxw:
+            out.append(word)
+        else:
+            out[-1] = trial
+    return out
+
+def chips(items, x0, y, maxx, size, t, color):
+    body, x = "", x0
+    for s in items:
+        w = width(s, "M", size) + 32
+        if x + w > maxx:
+            x, y = x0, y + size + 30
+        body += (f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="{size+22}" rx="{(size+22)/2}" fill="{t["bg"]}" stroke="{t["line"]}" stroke-width="1.5"/>'
+                 + text(round(x + 16), y + size + 8, s, "M", size, color))
+        x += w + 12
+    return body, y + size + 22
+
+def hero_mobile(mode, t):
+    mid = 'text-anchor="middle"'
+    badge = "Available for opportunities"
+    bw = width(badge, "M", 24) + 70
+    bx = (600 - bw) / 2
+    body = (f'<rect x="{bx:.0f}" y="30" width="{bw:.0f}" height="50" rx="25" fill="{t["panel"]}" stroke="{t["line"]}"/>'
+            f'<circle class="dot" cx="{bx+27:.0f}" cy="55" r="8" fill="#22c55e"/>' + text(round(bx + 46), 63, badge, "M", 24, t["mute"]))
+    body += text(300, 140, "Hi, I'm", "M", 36, t["ink"], mid) + text(300, 222, "Ashish Gupta", "H", 76, "url(#g)", mid)
+    css = ("@keyframes pulse{50%{opacity:.3}}.dot{animation:pulse 1.6s infinite}"
+           "@keyframes say{0%{opacity:0}5%,29%{opacity:1}33.3%,100%{opacity:0}}.say{opacity:0;animation:say 12s infinite both}"
+           "@media (prefers-reduced-motion:reduce){.say0{opacity:1}}")
+    for i, s in enumerate(HERO_LINES):
+        body += f'<g class="say say{i}" style="animation-delay:{4*i}s">{text(300, 280, s, "H", 29, t["b"], mid)}</g>'
+    body += text(300, 326, "Full-stack web development", "B", 26, t["mute"], mid)
+    body += (f'<rect x="40" y="362" width="520" height="326" rx="20" fill="{t["panel"]}" stroke="url(#g)" stroke-width="2.5"/>'
+             + "".join(f'<circle cx="{72+k*26}" cy="394" r="8" fill="{col}"/>' for k, col in enumerate(("#ef4444", "#f59e0b", "#22c55e")))
+             + f'<path d="M40 420H560" stroke="{t["line"]}" stroke-width="2"/>')
+    for r, (indent, parts) in enumerate(CODE):
+        x = 70 + indent * 28
+        for s, col in parts:
+            body += text(round(x, 1), 466 + r * 40, s, "M", 26, t[col])
+            x += width(s, "M", 26) + width(" ", "M", 26)
+    save(f"hero-mobile-{mode}", 600, 720, "Ashish Gupta, Software Developer", t, frame(600, 720, t, body, 24), css)
+
+def about_mobile(mode, t):
+    body, y = "", 62
+    for s in wrap(" ".join(ABOUT), "B", 29, 500):
+        body += text(62, y, s, "B", 29, t["ink"])
+        y += 44
+    body += f'<rect x="32" y="36" width="6" height="{y-60}" rx="3" fill="url(#g)"/>'
+    for i, (big, small) in enumerate(STATS):
+        x, yy = 32 + (i % 2) * 274, y + (i // 2) * 146
+        body += (f'<rect x="{x}" y="{yy}" width="262" height="132" rx="18" fill="{t["panel"]}" stroke="url(#g)" stroke-width="2"/>'
+                 + text(x + 131, yy + 66, big, "H", 48, "url(#g)", 'text-anchor="middle"')
+                 + text(x + 131, yy + 106, small, "B", 24, t["mute"], 'text-anchor="middle"'))
+    H = y + 292 + 24
+    save(f"about-mobile-{mode}", 600, H, " ".join(ABOUT), t, frame(600, H, t, body))
+
+def experience_mobile(mode, t):
+    body, top = "", 24
+    for role, company, dates, lines, tags in JOBS:
+        inner, y = text(52, top + 50, role, "H", 33, t["ink"]), top + 90
+        for s in wrap(company, "M", 26, 500):
+            inner += text(52, y, s, "M", 26, t["b"])
+            y += 34
+        inner += text(52, y + 4, dates, "M", 24, t["a"])
+        y += 46
+        for s in wrap(" ".join(lines), "B", 26, 500):
+            inner += text(52, y, s, "B", 26, t["mute"])
+            y += 37
+        row, bottom = chips(tags, 52, y - 12, 556, 22, t, t["a"])
+        h = bottom + 24 - top
+        body += (f'<rect x="24" y="{top}" width="552" height="{h}" rx="18" fill="{t["panel"]}" stroke="{t["line"]}" stroke-width="1.5"/>'
+                 f'<rect x="24" y="{top+22}" width="7" height="{h-44}" rx="3" fill="url(#g)"/>' + inner + row)
+        top += h + 18
+    H = top + 6
+    label = "; ".join(f"{r} at {c}, {d}" for r, c, d, _, _ in JOBS)
+    save(f"experience-mobile-{mode}", 600, H, label, t, frame(600, H, t, body))
+
+def skills_mobile(mode, t):
+    body, y = "", 56
+    for group, items in SKILLS:
+        body += text(32, y, group, "H", 32, "url(#g)")
+        row, bottom = chips(items, 32, y + 18, 570, 26, t, t["ink"])
+        body += row
+        y = bottom + 58
+    H = y - 24
+    save(f"skills-mobile-{mode}", 600, H, "; ".join(f"{g}: {', '.join(i)}" for g, i in SKILLS), t, frame(600, H, t, body))
+
 def buttons(mode, t):
     for slug, label in (("portfolio", "Portfolio"), ("linkedin", "LinkedIn"), ("email", "Email me")):
-        body = f'<rect x="2" y="2" width="176" height="52" rx="26" fill="{t["bg"]}" stroke="url(#g)" stroke-width="3"/>'
-        body += text(90, 35, label, "M", 21, t["ink"], 'text-anchor="middle"')
-        save(f"btn-{slug}-{mode}", 180, 56, label, t, body)
+        body = f'<rect x="2" y="2" width="146" height="52" rx="26" fill="{t["bg"]}" stroke="url(#g)" stroke-width="3"/>'
+        body += text(75, 36, label, "M", 24, t["ink"], 'text-anchor="middle"')
+        save(f"btn-{slug}-{mode}", 150, 56, label, t, body)
 
 OUT.mkdir(exist_ok=True)
 for mode, theme in THEMES.items():
-    for build in (hero, about, experience, cards, skills, buttons):
+    for build in (hero, about, experience, cards, skills, buttons, hero_mobile, about_mobile, experience_mobile, skills_mobile):
         build(mode, theme)
