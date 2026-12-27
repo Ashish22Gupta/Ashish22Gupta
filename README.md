@@ -21,16 +21,16 @@ I'm a software developer who builds web applications with React, ASP.NET MVC, PH
 ## Featured projects
 
 <div align="center">
-  <a href="https://cipher-lexicon.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-cipher-lexicon-dark.svg" /><img src="./assets/card-cipher-lexicon-light.svg" alt="Cipher-Lexicon" width="405" /></picture></a>
-  <a href="https://shopora-shopping.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-shopora-dark.svg" /><img src="./assets/card-shopora-light.svg" alt="Shopora" width="405" /></picture></a>
-  <a href="https://vidstream-youtube-clone.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-youtube-clone-dark.svg" /><img src="./assets/card-youtube-clone-light.svg" alt="YouTube Clone" width="405" /></picture></a>
+  <a href="https://shopora-shopping.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-shopora-dark.svg" /><img src="./assets/card-shopora-light.svg" alt="Shopora" width="405" /></picture></a>
+  <a href="https://github.com/Ashish22Gupta/ExamManagementSystem"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-exam-system-dark.svg" /><img src="./assets/card-exam-system-light.svg" alt="Exam Management System" width="405" /></picture></a>
+  <a href="https://mars-enterprises.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-mars-dark.svg" /><img src="./assets/card-mars-light.svg" alt="Mars Enterprises" width="405" /></picture></a>
+  <a href="https://gupta-ashish.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-react-portfolio-dark.svg" /><img src="./assets/card-react-portfolio-light.svg" alt="React Portfolio" width="405" /></picture></a>
   <a href="https://github.com/Ashish22Gupta/Attendance-Management-System"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-attendance-dark.svg" /><img src="./assets/card-attendance-light.svg" alt="Attendance Management System" width="405" /></picture></a>
-  <a href="https://unirewards.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-unirewards-dark.svg" /><img src="./assets/card-unirewards-light.svg" alt="UniRewards" width="405" /></picture></a>
-  <a href="https://new-user-dashboard.netlify.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-user-dashboard-dark.svg" /><img src="./assets/card-user-dashboard-light.svg" alt="User Portfolio Design" width="405" /></picture></a>
+  <a href="https://vanilla-ui-components.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-vanilla-ui-dark.svg" /><img src="./assets/card-vanilla-ui-light.svg" alt="Vanilla UI Components" width="405" /></picture></a>
 </div>
 
 <p align="center">
-  Source code: <a href="https://github.com/Ashish22Gupta/Cipher-Lexicon">Cipher-Lexicon</a> · <a href="https://github.com/Ashish22Gupta/YoutubeClone">YouTube Clone</a> · <a href="https://github.com/Ashish22Gupta/UniRewards">UniRewards</a> · <a href="https://github.com/Ashish22Gupta/User-Portfolio-Design">User Portfolio Design</a>
+  Source code: <a href="https://github.com/Ashish22Gupta/ExamManagementSystem">Exam Management System</a> · <a href="https://github.com/Ashish22Gupta/Attendance-Management-System">Attendance Management System</a> · <a href="https://github.com/Ashish22Gupta/Vanilla-UI-Components">Vanilla UI Components</a>
   <br />
   <a href="https://github.com/Ashish22Gupta?tab=repositories"><b>View all repositories</b></a>
 </p>
